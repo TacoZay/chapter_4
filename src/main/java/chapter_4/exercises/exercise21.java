@@ -12,13 +12,13 @@ public class exercise21 {
         Scanner sc = new Scanner(System.in);
         //Prompt the user to enter in an IMEI number
         System.out.print("Enter an IMEI number: ");
-        String IMEI = sc.nextLine();
+        String imei = sc.nextLine();
 
-        //Check to see where the dashes are in IMEI
-        if(!(IMEI.charAt(2) == '-') || !(IMEI.charAt(9) == '-') || !(IMEI.charAt(16) == '-')){
-            System.out.println(IMEI + " is a not valid number");
+        //validate the format by checking the length and hyphen placement
+        if((imei.length() == 18) && (imei.charAt(2) == '-' && imei.charAt(9) == '-' && imei.charAt(16) == '-')){
+            System.out.println(imei + " is a valid number");
         } else {
-            System.out.println(IMEI + " is a valid number");
+            System.out.println(imei + " is an invalid number");
         }
     }    
 }
